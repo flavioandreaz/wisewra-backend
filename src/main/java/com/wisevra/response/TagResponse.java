@@ -10,5 +10,6 @@ import lombok.Builder;
 @NoArgsConstructor
 @Builder
 public class TagResponse {   
+    private String id;
     private String name;
 }

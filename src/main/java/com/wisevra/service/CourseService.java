@@ -36,7 +36,13 @@ public class CourseService {
                             module.setLessons(lessons);
                             return module;
                         })
-                    ).collectList(),
+                    ).collectList()
+                    .map(modules -> {
+                        modules.sort(java.util.Comparator.comparing(
+                            m -> java.util.Optional.ofNullable(m.getModuleOrder()).orElse(Integer.MAX_VALUE)
+                        ));
+                        return modules;
+                    }),
                 tagRepository.findTagsByCourseId(course.getId()).collectList(),
                 (modules, tags) -> {
                     course.setModules(modules);
@@ -52,6 +58,7 @@ public class CourseService {
     }
 
     public Flux<CourseResponse> listCourses(String status, List<String> tags, String query) {
+        // TODO: Implementar paginação e filtros diretamente no repositório para evitar findAll() e melhorar performance
         Flux<Course> courses = courseRepository.findAll();
         return enrichCoursesWithCollections(courses)
             .filter(courseResponse -> {
@@ -75,9 +82,9 @@ public class CourseService {
         return courseMapper.toEntity(dto);
     }
 
-    public Flux<CourseResponse> getCourseBySlug(String slug) {
-        Flux<Course> courses = courseRepository.findAll().filter(course -> slug.equals(course.getSlug()));
-        return enrichCoursesWithCollections(courses);
+    public Mono<CourseResponse> getCourseBySlug(String slug) {
+        return courseRepository.findBySlug(slug)
+            .flatMap(course -> enrichCoursesWithCollections(Flux.just(course)).single());
     }
 
     public Flux<CourseResponse> getCourseById(String id) {

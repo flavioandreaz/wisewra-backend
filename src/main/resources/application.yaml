@@ -88,3 +88,23 @@ otel:
       endpoint: http://localhost:4317
   resource:
     attributes: service.name=wisevra-app
+
+cache:
+  type: redis
+  cache-names: # Lista os nomes de cache que você vai usar
+    - course
+    - lesson
+    - module
+    - tag
+    - user
+    - completedLesson
+  redis:
+    time-to-live: # Define o TTL para cada cache
+      completedLesson: 600000ms  # 10 minutos
+      course: 3600000ms # 1 hora (3600 segundos * 1000 milissegundos)
+      lesson: 3600000ms  # 10 minutos
+      module: 3600000ms  # 10 minutos
+      tag: 3600000ms  # 10 minutos
+      user: 600000ms  # 10 minutos
+    key-prefix: wisevra
+    use-key-prefix: true    

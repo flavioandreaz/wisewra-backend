@@ -35,4 +35,6 @@ public class Course {
     private List<Tag> tags;
     @Transient
     private List<Module> modules;
+    @Transient
+    private List<CompletedLesson> completedLessons;
 }

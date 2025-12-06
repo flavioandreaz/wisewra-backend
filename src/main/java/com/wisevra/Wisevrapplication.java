@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class WisevaAppApplication {
+public class Wisevrapplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(WisevaAppApplication.class, args);
+		SpringApplication.run(Wisevrapplication.class, args);
 	}
 
 }

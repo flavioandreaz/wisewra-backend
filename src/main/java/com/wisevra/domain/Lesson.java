@@ -2,7 +2,8 @@ package com.wisevra.domain;
 
 import lombok.*;
 import org.springframework.data.relational.core.mapping.Table;
-
+import org.springframework.data.annotation.Transient;
+import java.util.List;
 @Data
 @Builder
 @NoArgsConstructor
@@ -18,4 +19,8 @@ public class Lesson {
     private String moduleId;
     private java.time.OffsetDateTime createdAt;
     private java.time.OffsetDateTime updatedAt;
+
+    @Transient
+    private List<CompletedLesson> completedLessons;
+
 }

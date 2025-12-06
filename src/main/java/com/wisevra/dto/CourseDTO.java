@@ -11,11 +11,14 @@ import lombok.AllArgsConstructor;
 import java.time.OffsetDateTime;
 import java.util.List;
 
+import org.springframework.data.annotation.Transient;
+
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class CourseDTO {
+    private String id;
     private CourseStatusEnum status;
     private String title;
     private String slug;
@@ -29,4 +32,6 @@ public class CourseDTO {
     private OffsetDateTime updatedAt;
     private List<Tag> tags;
     private List<Module> modules;
+    @Transient
+    private List<CompletedLessonDTO> completedLessons;
 }

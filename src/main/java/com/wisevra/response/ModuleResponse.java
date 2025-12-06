@@ -13,7 +13,8 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class ModuleResponse {    
+public class ModuleResponse {  
+    private String id;  
     private String title;
     private String description;
     private String courseId;

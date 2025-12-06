@@ -14,6 +14,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CourseResponse {
+    private String id;
     private CourseStatusEnum status;
     private String title;
     private String slug;
@@ -25,6 +26,8 @@ public class CourseResponse {
     private CourseDifficultyEnum difficulty;
     private OffsetDateTime createdAt;
     private OffsetDateTime updatedAt;
-    private List<TagResponse> tags;
-    private List<ModuleResponse> modules;
+        private List<TagResponse> tags;
+        private List<ModuleResponse> modules;
+        // Added completedLessons field
+        private List<CompletedLessonResponse> completedLessons;
 }

@@ -3,30 +3,50 @@ package com.wisevra.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.wisevra.domain.User;
 import com.wisevra.repository.UserRepository;
-
+import com.wisevra.response.UserResponse;
 import io.micrometer.core.annotation.Timed;
 
 import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
+
 import reactor.core.publisher.Mono;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
+import lombok.NonNull;
+
 
 /**
  * Serviço para gerenciar usuários vindos do Clerk
  */
 @Service
 @Slf4j
+@RequiredArgsConstructor
 public class UserService {
     
-
     private final UserRepository userRepository;
     private final io.micrometer.core.instrument.MeterRegistry meterRegistry;
-
-    public UserService(UserRepository userRepository, io.micrometer.core.instrument.MeterRegistry meterRegistry) {
-        this.userRepository = userRepository;
-        this.meterRegistry = meterRegistry;
+    private final com.wisevra.mapper.UserMapper userMapper;
+    
+    
+    
+    /**
+     * Busca usuário por ID e retorna UserResponse
+     */
+    public Mono<UserResponse> getUserByproviderUserId(@NonNull String providerUserId) {
+        return userRepository.findByClerkUserId(providerUserId)
+            .map(userMapper::toResponse);
+    }
+    
+    
+    /**
+     * Busca usuário por ID e retorna UserResponse
+     */
+    public Mono<UserResponse> getUserById(@NonNull String userId) {
+        return userRepository.findById(userId)
+            .map(userMapper::toResponse);
     }
 
     /**

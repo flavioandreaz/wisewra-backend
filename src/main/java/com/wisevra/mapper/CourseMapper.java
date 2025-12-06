@@ -9,4 +9,4 @@ import com.wisevra.dto.CourseDTO;
 public interface CourseMapper {
     CourseResponse toResponse(Course course);
     Course toEntity(CourseDTO dto);
-}
+}   
