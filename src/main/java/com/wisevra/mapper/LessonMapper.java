@@ -9,5 +9,5 @@ import java.util.List;
 public interface LessonMapper {
     LessonResponse toResponse(Lesson lesson);
     List<LessonResponse> toResponseList(List<Lesson> lessons);
-}
+} 
  

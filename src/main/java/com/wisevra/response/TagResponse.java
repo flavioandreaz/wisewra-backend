@@ -1,6 +1,9 @@
 package com.wisevra.response;
 
 import lombok.Data;
+
+import java.io.Serializable;
+
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import lombok.Builder;
@@ -9,7 +12,7 @@ import lombok.Builder;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class TagResponse {   
+public class TagResponse implements Serializable{   
     private String id;
     private String name;
 }

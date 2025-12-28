@@ -4,7 +4,8 @@ import lombok.Data;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
-import java.time.OffsetDateTime;
+
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
@@ -17,7 +18,7 @@ public class ModuleDTO {
     private String description;
     private String courseId;
     private Integer moduleOrder;
-    private OffsetDateTime createdAt;
-    private OffsetDateTime updatedAt;
+    private LocalDateTime  createdAt;
+    private LocalDateTime  updatedAt;
     private List<LessonDTO> lessons;
 }

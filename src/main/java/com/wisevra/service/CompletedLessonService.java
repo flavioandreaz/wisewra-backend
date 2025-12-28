@@ -8,6 +8,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+
+import java.time.LocalDateTime;
 import java.util.UUID;
  
 @Service
@@ -23,7 +25,7 @@ public class CompletedLessonService {
         var entity = completedLessonMapper.toEntity(request);
         entity.setId(UUID.randomUUID().toString());
         entity.setUserId(userId);
-        var now = java.time.OffsetDateTime.now();
+        var now = LocalDateTime .now();
         entity.setCreatedAt(now);
         entity.setUpdatedAt(now);
         return completedLessonRepository.insertCompletedLesson(

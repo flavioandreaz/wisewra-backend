@@ -11,7 +11,7 @@ import java.util.List;
 public interface ModuleMapper {
     ModuleResponse toResponse(Module module);
     List<ModuleResponse> toResponseList(List<Module> modules);
-}
+} 
 
 
 

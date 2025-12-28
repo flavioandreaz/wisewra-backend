@@ -1,14 +1,38 @@
+
 # Configuração Spring Boot 3.x com R2DBC PostgreSQL
+custom:
+  cache:
+    ttl:
+      short: 60    # segundos
+      normal: 600  # segundos
+      long: 3600   # segundos
+
+asaas:
+  api-url: https://api-sandbox.asaas.com/v3
+  token: '$aact_hmlg_000MzkwODA2MWY2OGM3MWRlMDU2NWM3MzJlNzZmNGZhZGY6OjgzYjg0YjIxLTJiNzktNDg2Ny05NDE3LTkxMTdhYTFmZTE4NDo6JGFhY2hfNDRmNDI3MjQtYzVkMi00Y2RiLTgwYjQtMDhiNTc0NzE3NWI2'
 
 spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  cache:
+    type: redis
+    cache-names:
+      - short
+      - normal
+      - long
+    redis:
+      time-to-live: 600s # TTL global, pode ser customizado por cache
   application:
-    name: wisevra-app
-    
+    name: wisevra-app   
   # R2DBC Configuration (Reactive Database)
   r2dbc:
     url: r2dbc:postgresql://ep-nameless-mountain-ahahq1ak-pooler.c-3.us-east-1.aws.neon.tech:5432/neondb?sslmode=require
     username: neondb_owner
     password: npg_WqRuNmy1B9GK
+    properties:
+      show-sql: true
     pool:
       initial-size: 5
       max-size: 10
@@ -48,22 +72,41 @@ spring:
 # Server Configuration
 server:
   port: 8080
-  error:
-    include-message: always
-    include-binding-errors: always
+  web:
+    error:
+      include-message: always
+      include-binding-errors: always 
+      include-stacktrace: always
 
 # Logging Configuration
 logging:
   level:
-    "[com.wisevra]": DEBUG
-    "[io.r2dbc.postgresql]": DEBUG
-    "[org.springframework.data.r2dbc]": DEBUG
-    "[org.springframework.web.reactive]": INFO
-    "[reactor.netty]": INFO
+    root: WARN
+    com.wisevra: INFO
+    
+    io.r2dbc.postgresql: INFO
+    org.springframework.data.r2dbc: WARN
+    org.springframework.r2dbc.core: WARN
+    io.r2dbc.postgresql.QUERY: WARN   # Mostra apenas queries SQL
+    io.r2dbc.postgresql.PARAM: WARN   # Mostra parâmetros das queries
+    org.springframework.cache: INFO
+    org.springframework.data.redis: INFO
+    org.springframework.data.redis.cache: INFO
+    org.springframework.data.redis.core: INFO
+    org.springframework.data.redis.connection: INFO
+    org.springframework.data.redis.listener: INFO
+    org.springframework.data.redis.serializer: INFO
+    org.springframework.web.reactive: INFO
+    reactor.netty: INFO
+    org.springframework.http.converter.json: INFO
+    com.fasterxml.jackson: INFO
+    org.springframework.web: INFO
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
   file:
     name: logs/wisevra-app.log
+
+
 
 # Management & Monitoring (Spring Boot Actuator)
 management:
@@ -81,30 +124,10 @@ clerk:
     secret: whsec_X7LtmB4Og1TXiO8b+O8tBoaR7tL+u+Yt
 
 
-# OpenTelemetry Configuration
+  # OpenTelemetry Configuration
 otel:
   exporter:
     otlp:
       endpoint: http://localhost:4317
   resource:
     attributes: service.name=wisevra-app
-
-cache:
-  type: redis
-  cache-names: # Lista os nomes de cache que você vai usar
-    - course
-    - lesson
-    - module
-    - tag
-    - user
-    - completedLesson
-  redis:
-    time-to-live: # Define o TTL para cada cache
-      completedLesson: 600000ms  # 10 minutos
-      course: 3600000ms # 1 hora (3600 segundos * 1000 milissegundos)
-      lesson: 3600000ms  # 10 minutos
-      module: 3600000ms  # 10 minutos
-      tag: 3600000ms  # 10 minutos
-      user: 600000ms  # 10 minutos
-    key-prefix: wisevra
-    use-key-prefix: true    

@@ -8,7 +8,9 @@ import lombok.Data;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
-import java.time.OffsetDateTime;
+
+import java.time.LocalDateTime;
+
 import java.util.List;
 
 import org.springframework.data.annotation.Transient;
@@ -28,8 +30,8 @@ public class CourseDTO {
     private Double price;
     private Double discountPrice;
     private CourseDifficultyEnum difficulty;
-    private OffsetDateTime createdAt;
-    private OffsetDateTime updatedAt;
+    private LocalDateTime  createdAt;
+    private LocalDateTime  updatedAt;
     private List<Tag> tags;
     private List<Module> modules;
     @Transient

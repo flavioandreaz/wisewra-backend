@@ -13,7 +13,7 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @RestController
-@RequestMapping("/users/{userId}/completed-lessons")
+@RequestMapping("/api/v1/users/{userId}/completed-lessons")
 @RequiredArgsConstructor
 public class CompletedLessonController {
     private final CompletedLessonService completedLessonService;

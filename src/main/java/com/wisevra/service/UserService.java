@@ -1,6 +1,7 @@
-package com.wisevra.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
+package com.wisevra.service;
+import com.wisevra.exception.UserNotFoundException;
+import tools.jackson.databind.JsonNode;
 import com.wisevra.domain.User;
 import com.wisevra.repository.UserRepository;
 import com.wisevra.response.UserResponse;
@@ -9,11 +10,10 @@ import io.micrometer.core.annotation.Timed;
 import lombok.extern.slf4j.Slf4j;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 
 import reactor.core.publisher.Mono;
 
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.UUID;
 import lombok.NonNull;
 
@@ -74,8 +74,8 @@ public class UserService {
                 .firstName(firstName)
                 .lastName(lastName)
                 .imageUrl(profileImageUrl)
-                .createdAt(OffsetDateTime.now())
-                .updatedAt(OffsetDateTime.now())
+                .createdAt(LocalDateTime.now())
+                .updatedAt(LocalDateTime.now())
                 .build();
 
         // Validação para null safety
@@ -113,7 +113,7 @@ public class UserService {
                     existingUser.setFirstName(firstName);
                     existingUser.setLastName(lastName);
                     existingUser.setImageUrl(profileImageUrl);
-                    existingUser.setUpdatedAt(OffsetDateTime.now());
+                    existingUser.setUpdatedAt(LocalDateTime.now());
                     
                     return userRepository.save(existingUser);
                 })
@@ -174,9 +174,9 @@ public class UserService {
                 .firstName("Usuário")
                 .lastName("Social")
                 .imageUrl(null)
-                .asaasId(null)
-                .createdAt(OffsetDateTime.now())
-                .updatedAt(OffsetDateTime.now())
+                .asaasId(null) 
+                .createdAt(LocalDateTime.now())
+                .updatedAt(LocalDateTime.now())
                 .build();
 
         // Verificação de segurança de nulo
@@ -253,5 +253,36 @@ public class UserService {
      */
     public void recordLogin() {
         meterRegistry.counter("users.logins").increment();
+    }
+
+
+     /**
+     * Atualiza campos do usuário (ex: asaasId) via PATCH
+     */
+    public Mono<UserResponse> updateUserFields(String userId, com.wisevra.dto.UserDTO userDTO) {
+        return userRepository.findById(userId)
+            .flatMap(existingUser -> {
+                boolean changed = false;
+                if (userDTO.getAsaasId() != null && !userDTO.getAsaasId().equals(existingUser.getAsaasId())) {
+                    existingUser.setAsaasId(userDTO.getAsaasId());
+                    changed = true;
+                }
+                // Adicione outros campos editáveis conforme necessário
+
+                if (changed) {
+                    existingUser.setUpdatedAt(java.time.LocalDateTime.now());
+                    log.info("🔄 Atualizando usuário {}: {}", userId, userDTO);
+                    return userRepository.save(existingUser)
+                        .map(userMapper::toResponse)
+                        .doOnSuccess(u -> log.info("✅ Usuário atualizado com sucesso: {}", userId));
+                } else {
+                    log.info("ℹ️ Nenhuma alteração detectada para o usuário {}", userId);
+                    return Mono.just(userMapper.toResponse(existingUser));
+                }
+            })
+            .switchIfEmpty(Mono.defer(() -> {
+                log.warn("❌ Usuário não encontrado para atualização: {}", userId);
+                return Mono.error(new UserNotFoundException(userId));
+            }));
     }
 }

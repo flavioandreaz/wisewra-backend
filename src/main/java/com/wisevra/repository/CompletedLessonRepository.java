@@ -2,6 +2,9 @@ package com.wisevra.repository;
 
 import com.wisevra.domain.CompletedLesson;
 import org.springframework.data.repository.reactive.ReactiveCrudRepository;
+
+import java.time.LocalDateTime;
+
 import org.springframework.data.r2dbc.repository.Query;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -17,5 +20,5 @@ public interface CompletedLessonRepository extends ReactiveCrudRepository<Comple
     Flux<CompletedLesson> findByUserIdAndCourseId(String userId, String courseId);
 
     @Query("INSERT INTO  completed_lessons (id, lesson_id, course_id, user_id, created_at, updated_at) VALUES (:id, :lessonId, :courseId, :userId, :createdAt, :updatedAt)")
-    Mono<Void> insertCompletedLesson(String id, String lessonId, String courseId, String userId, java.time.OffsetDateTime createdAt, java.time.OffsetDateTime updatedAt);
+    Mono<Void> insertCompletedLesson(String id, String lessonId, String courseId, String userId, LocalDateTime  createdAt, LocalDateTime  updatedAt);
 }

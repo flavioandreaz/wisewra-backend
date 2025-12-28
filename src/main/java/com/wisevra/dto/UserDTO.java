@@ -4,7 +4,9 @@ import lombok.Data;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
-import java.time.OffsetDateTime;
+
+import java.time.LocalDateTime;
+
 
 @Data
 @Builder
@@ -18,6 +20,6 @@ public class UserDTO {
     private String clerkUserId;
     private String imageUrl;
     private String asaasId;
-    private OffsetDateTime createdAt;
-    private OffsetDateTime updatedAt;
+    private LocalDateTime  createdAt;
+    private LocalDateTime  updatedAt;
 }

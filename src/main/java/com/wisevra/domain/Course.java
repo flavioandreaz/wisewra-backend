@@ -7,7 +7,8 @@ import org.springframework.data.annotation.Transient;
 import com.wisevra.enums.CourseDifficultyEnum;
 import com.wisevra.enums.CourseStatusEnum;
 
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
+
 import java.util.List;
 
 @Data
@@ -27,8 +28,8 @@ public class Course {
     private Double price;
     private Double discountPrice;
     private CourseDifficultyEnum difficulty;
-    private OffsetDateTime createdAt;
-    private OffsetDateTime updatedAt;
+    private LocalDateTime  createdAt;
+    private LocalDateTime  updatedAt;
 
     // Relacionamentos agregados (preenchidos manualmente)
     @Transient

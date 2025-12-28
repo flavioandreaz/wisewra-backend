@@ -4,7 +4,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.Builder;
 
-import java.time.OffsetDateTime;
+import java.io.Serializable;
+import java.time.LocalDateTime;
 import java.util.List;
 
 
@@ -13,13 +14,13 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class ModuleResponse {  
+public class ModuleResponse implements Serializable {  
     private String id;  
     private String title;
     private String description;
     private String courseId;
     private Integer moduleOrder;
-    private OffsetDateTime createdAt;
-    private OffsetDateTime updatedAt;
+    private LocalDateTime  createdAt;
+    private LocalDateTime  updatedAt;
     private List<LessonResponse> lessons;
 }
